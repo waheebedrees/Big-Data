@@ -5,9 +5,11 @@ import sys
 
 
 sys.path.append(os.path.dirname(__file__))
+broker = os.getenv("KAFKA_BROKER", "broker:9092")
+topic = os.getenv("topic", "exchange_rates")
 
 
-def get_kafka_producer(broker='localhost:9092'):
+def get_kafka_producer(broker=broker):
     producer = KafkaProducer(
         bootstrap_servers=broker,
         value_serializer=lambda v: json.dumps(v).encode('utf-8')
@@ -16,7 +18,7 @@ def get_kafka_producer(broker='localhost:9092'):
     return producer
 
 
-def get_kafka_consumer(topic='exchange_rates'):
+def get_kafka_consumer(topic=topic):
 
     consumer = KafkaConsumer(
         topic,
